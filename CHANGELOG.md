@@ -30,6 +30,7 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
+- Keyboard skip links, visible focus styling, reduced-motion handling, contrast-safe dark-theme button color, and bilingual accessibility statements for the generated landing pages.
 - Optional Code Atlas boundary-check documentation and a standalone pull-request workflow pinned to v1.8.0. It is not installed by default; the workflow requires a boundary config and grants `pull-requests: write` for same-repository comments.
 - Bilingual rule examples (`references/rule-examples.md` and indexed files in EN and AR) with stable IDs, why, good, and bad examples for all 61 rules (U1–U21, S1–S15, D-A1–D-E4), verified by `tests/test-rule-examples.py`.
 - `install.sh --preset solo|startup|enterprise` adds audience-oriented aliases for the `lite|standard|strict` profiles (mutually exclusive with `--profile`, preserving preview-first `--yes` behavior).

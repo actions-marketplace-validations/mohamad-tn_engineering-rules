@@ -34,5 +34,7 @@
 - [Optional companion: Code Atlas](https://github.com/mohamad-tn/code-atlas): independent, no hard dependency; see the README for a full-SHA-pinned skill install
 >>>>>>> origin/main
 - [Arabic edition](README.ar.md)
+- [Accessibility statement](ACCESSIBILITY.md)
+- [Arabic accessibility statement](ACCESSIBILITY.ar.md)
 - [Contributing](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
