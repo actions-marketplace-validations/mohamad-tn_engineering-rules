@@ -94,7 +94,7 @@ bash .github/scripts/local-proof.sh""",
        ("Is there an Arabic edition?", "Yes. A full Arabic edition of the skill, the README and the guides ships in the same repository.")],
   foot="MIT licensed. Created and maintained by Mohamad Tonbary. Plain bash and Node; no hosted service or tracking.",
   resources_h="Explore the documentation",
-  resources=[("Adoption guide", "docs/adoption-guide.md"), ("Project types and profiles", "docs/project-types.md"), ("Rule examples", "skills/engineering-rules/references/rule-examples.md"), ("Supported stacks", "skills/engineering-rules/references/stacks/README.md"), ("CI provider examples", "docs/ci-providers.md"), ("GitHub Action", "docs/github-action.md"), ("Code Atlas boundaries", "skills/engineering-rules/references/code-atlas-boundaries.md"), ("Security policy", "SECURITY.md"), ("Accessibility statement", "ACCESSIBILITY.md")],
+  resources=[("Adoption guide", "docs/adoption-guide.md"), ("Roadmap", "ROADMAP.md"), ("Project types and profiles", "docs/project-types.md"), ("Rule examples", "skills/engineering-rules/references/rule-examples.md"), ("Supported stacks", "skills/engineering-rules/references/stacks/README.md"), ("CI provider examples", "docs/ci-providers.md"), ("GitHub Action", "docs/github-action.md"), ("Code Atlas boundaries", "skills/engineering-rules/references/code-atlas-boundaries.md"), ("Security policy", "SECURITY.md"), ("Accessibility statement", "ACCESSIBILITY.md")],
  ),
  "ar": dict(
   lang="ar", dir="rtl", path="/ar/", other="/", other_label="English",
@@ -165,7 +165,7 @@ bash .github/scripts/local-proof.sh""",
        ("هل توجد نسخة عربية؟", "نعم. نسخة عربية كاملة من المهارة وملف README والأدلة في المستودع نفسه.")],
   foot="رخصة MIT. أنشأه ويديره Mohamad Tonbary. سكربتات bash وNode، بلا خدمة مستضافة أو تتبّع.",
   resources_h="استكشف الوثائق",
-  resources=[("دليل التبنّي", "docs/ar/adoption-guide.md"), ("أنواع المشاريع والأنماط", "docs/ar/project-types.md"), ("أمثلة القواعد", "skills/engineering-rules-ar/references/rule-examples.md"), ("التقنيات المدعومة", "skills/engineering-rules-ar/references/stacks/README.md"), ("أمثلة مزوّدي CI", "docs/ar/ci-providers.md"), ("إجراء GitHub", "docs/ar/github-action.md"), ("حدود المعمارية عبر Code Atlas", "skills/engineering-rules-ar/references/code-atlas-boundaries.md"), ("سياسة الأمان", "SECURITY.md"), ("إمكانية الوصول", "ACCESSIBILITY.ar.md")],
+  resources=[("دليل التبنّي", "docs/ar/adoption-guide.md"), ("خارطة الطريق", "ROADMAP.ar.md"), ("أنواع المشاريع والأنماط", "docs/ar/project-types.md"), ("أمثلة القواعد", "skills/engineering-rules-ar/references/rule-examples.md"), ("التقنيات المدعومة", "skills/engineering-rules-ar/references/stacks/README.md"), ("أمثلة مزوّدي CI", "docs/ar/ci-providers.md"), ("إجراء GitHub", "docs/ar/github-action.md"), ("حدود المعمارية عبر Code Atlas", "skills/engineering-rules-ar/references/code-atlas-boundaries.md"), ("سياسة الأمان", "SECURITY.md"), ("إمكانية الوصول", "ACCESSIBILITY.ar.md")],
  ),
 }
 

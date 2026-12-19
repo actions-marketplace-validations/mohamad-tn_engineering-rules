@@ -20,6 +20,7 @@
 
 - [How it works](docs/how-it-works.md)
 - [Adoption guide](docs/adoption-guide.md): Smart init profile preview, new and legacy repositories, monorepos, several repositories
+- [Research roadmap](ROADMAP.md): sourced developer pain points and proposed priorities
 - [Any kind of project](docs/project-types.md)
 - [CI providers](docs/ci-providers.md): GitHub Actions, GitLab, Bitbucket, Jenkins, or none
 - [Reusable GitHub Action](docs/github-action.md): composite action inputs, workflow template, security, and limitations
@@ -28,12 +29,10 @@
 
 ## Optional
 
-<<<<<<< HEAD
-- [Optional Code Atlas boundary checks](skills/engineering-rules/references/code-atlas-boundaries.md): pinned v1.7.0 workflow, configuration, permissions and PR-comment behavior
-=======
+- [Optional Code Atlas boundary checks](skills/engineering-rules/references/code-atlas-boundaries.md): pinned v1.8.0 workflow, configuration, permissions and PR-comment behavior
 - [Optional companion: Code Atlas](https://github.com/mohamad-tn/code-atlas): independent, no hard dependency; see the README for a full-SHA-pinned skill install
->>>>>>> origin/main
 - [Arabic edition](README.ar.md)
+- [Arabic roadmap](ROADMAP.ar.md)
 - [Accessibility statement](ACCESSIBILITY.md)
 - [Arabic accessibility statement](ACCESSIBILITY.ar.md)
 - [Contributing](CONTRIBUTING.md)
