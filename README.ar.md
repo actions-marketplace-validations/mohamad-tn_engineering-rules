@@ -326,7 +326,7 @@ printf '%s  %s\n' 'f0f02196d7153c2a1a9085250340d119c45981d297996efba1b24ed2bae19
 **الأنماط (Profiles)**: اختر `lite` أو `standard` أو `strict` وفق البوابات المطلوبة وحجم المراجعة (أو `auto` لمعاينة اختيار `lite` دون تقنية مدعومة أو `standard` معها؛ ولا يستنتج `strict` أبدًا)؛ انظر [اختيار نمط](#اختر-نمطًا).
 
 **وأيضًا**: قالب ملف القواعد، وقالب طلب الدمج، وCODEOWNERS، وخطاف pre-commit، وإعداد Renovate مشترك، وقوالب سجلات القرارات (ADR) والأدلة التشغيلية، وقائمة بوابة المرحلة، وخطة استمرارية التسليم (ماذا تفعل عند تعطل الـ CI)، وملفات ربط لمساعدي الذكاء الاصطناعي، و[ملحق مجال](skills/engineering-rules-ar/references/domain-optional.md) اختياري لمنتجات الموقع الجغرافي والعمل في أكثر من دولة والأسواق.
-واطلع أيضًا على [سبب كل قاعدة مع مثال صحيح وآخر غير صحيح](skills/engineering-rules-ar/references/rule-examples.md).
+واطلع أيضًا على [سبب كل قاعدة مع مثال صحيح وآخر غير صحيح](skills/engineering-rules-ar/references/rule-examples.md). ويمكن [لرفيق Code Atlas المثبّت على commit محدد](skills/engineering-rules-ar/references/code-atlas-boundaries.md) فحص مخالفات حدود المعمارية المكتشفة عبر workflow اختياري؛ ولا يُثبّت افتراضيًا.
 
 ## يعمل مع أي فكرة، وليس مع نوع واحد من المنتجات
 
@@ -359,12 +359,12 @@ printf '%s  %s\n' 'f0f02196d7153c2a1a9085250340d119c45981d297996efba1b24ed2bae19
 
 ## أداة مرافقة اختيارية
 
-[Code Atlas](https://github.com/mohamad-tn/code-atlas) يرسم خريطة بنية المستودع لتسهيل الاستكشاف وتحليل الأثر. إنه مشروع مستقل؛ لا يثبّته engineering-rules ولا يعتمد عليه. لتثبيت مهارة الوكيل من commit إصدار `v1.7.0`:
+[Code Atlas](https://github.com/mohamad-tn/code-atlas) يرسم خريطة بنية المستودع لتسهيل الاستكشاف وتحليل الأثر. إنه مشروع مستقل؛ لا يثبّته engineering-rules ولا يعتمد عليه. لتثبيت مهارة الوكيل من commit إصدار `v1.8.0`:
 
 <div dir="ltr">
 
 ```bash
-npx --yes skills@1.11.0 add mohamad-tn/code-atlas@053b642a449723f32caf53e75dc9ee49e4b115aa --skill code-atlas --yes
+npx --yes skills@1.11.0 add mohamad-tn/code-atlas@f45583c80f36aea57430122181ae9c72faf8b116 --skill code-atlas --yes
 ```
 
 </div>

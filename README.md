@@ -329,7 +329,8 @@ such as `bundle-scan`, `secrets-files`, `migrations`, `mod-tidy`.
 runbook templates, a phase-gate checklist, a delivery-continuity plan (what to do when CI is down),
 bridge files for AI assistants, and an optional [domain add-on](skills/engineering-rules/references/domain-optional.md)
 for location-based, multi-country and marketplace products. See [why each rule matters, with good
-and bad examples](skills/engineering-rules/references/rule-examples.md).
+and bad examples](skills/engineering-rules/references/rule-examples.md). The separately pinned [Code Atlas companion](skills/engineering-rules/references/code-atlas-boundaries.md)
+can check detected architecture-boundary violations through an optional workflow; it is not installed by default.
 
 ## Works with any idea, not only one kind of product
 
@@ -364,10 +365,10 @@ Read more: [`docs/how-it-works.md`](docs/how-it-works.md).
 
 ## Optional companion
 
-[Code Atlas](https://github.com/mohamad-tn/code-atlas) maps repository structure for focused onboarding and impact analysis. It is a separate project; engineering-rules neither installs nor depends on it. To install its Agent Skill from the v1.7.0 release commit:
+[Code Atlas](https://github.com/mohamad-tn/code-atlas) maps repository structure for focused onboarding and impact analysis. It is a separate project; engineering-rules neither installs nor depends on it. To install its Agent Skill from the v1.8.0 release commit:
 
 ```bash
-npx --yes skills@1.11.0 add mohamad-tn/code-atlas@053b642a449723f32caf53e75dc9ee49e4b115aa --skill code-atlas --yes
+npx --yes skills@1.11.0 add mohamad-tn/code-atlas@f45583c80f36aea57430122181ae9c72faf8b116 --skill code-atlas --yes
 ```
 
 ## Built for AI agents
