@@ -30,6 +30,7 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
+- `local-proof.sh` now reports a local compliance gate summary (configured, ran, PASS/FAIL/N/A/NOT RUN/SKIPPED/unknown counts and score percentage in Markdown and JSON) plus an opt-in `--badge <file>` local static SVG badge with path/symlink safety and zero external badge services.
 - `install.sh --profile auto` detects supported stacks and conservatively selects `lite` or `standard` (never `strict`), previewing the selected profile and planned file operations before writing until `--yes` is passed.
 - A SHA-pinned reusable composite GitHub Action, ready workflow template, secure environment-mapped inputs, and bilingual adoption guide.
 - CI parity checks now compare the English and Arabic skill file lists, declared rule IDs and skill versions.
