@@ -1,14 +1,17 @@
 # Adoption guide
 
-## Pick a profile
+## Pick a preset or profile
 
-| Profile | For | Size limit (warn / fail) | Required stack gates |
-|---|---|---|---|
-| `lite` | solo work, prototypes | 600 / 1200 | `deps`, `test` |
-| `standard` | most products (default) | 400 / 800 | `deps`, `test`, `build` |
-| `strict` | teams, regulated products, public libraries | 300 / 600 | standard, plus `format`, `lint`, `types`, `audit` |
+| Preset (`--preset`) | Existing profile | For | Size limit (warn / fail) | Required stack gates |
+|---|---|---|---|---|
+| `solo` | `lite` | solo work, prototypes | 600 / 1200 | `deps`, `test` |
+| `startup` | `standard` (default) | small teams and most products | 400 / 800 | `deps`, `test`, `build` |
+| `enterprise` | `strict` | teams, regulated products, public libraries | 300 / 600 | standard, plus `format`, `lint`, `types`, `audit` |
 
-The profile is a small file, `.github/engineering-rules.env`. Edit any value later.
+Presets are audience-oriented names for the existing profiles; `--profile lite|standard|strict`
+remains supported. Use one selector, not both. Presets are starting points, not compliance certifications. The selected profile is
+written to `.github/engineering-rules.env` only when that file does not already exist; use `--force`
+only when you deliberately want to replace an existing file. You can edit any value later.
 
 ## Smart init preview
 
@@ -23,10 +26,10 @@ bash skills/engineering-rules/scripts/install.sh --target ./my-project --profile
 ## A new repository
 
 ```bash
-# Preview the file operations first.
-bash skills/engineering-rules/scripts/install.sh --target ./my-project --profile standard
+# Preview the file operations first (you can also use --preset solo|startup|enterprise).
+bash skills/engineering-rules/scripts/install.sh --target ./my-project --preset startup
 # After review, repeat with --yes to apply.
-bash skills/engineering-rules/scripts/install.sh --target ./my-project --profile standard --yes
+bash skills/engineering-rules/scripts/install.sh --target ./my-project --preset startup --yes
 ```
 
 The default is a no-write preview that lists each file to create and keeps existing files. Review it,
@@ -36,7 +39,7 @@ commit, then run `local-proof.sh`.
 
 ## An existing repository (the realistic path)
 
-1. Preview with `--profile lite`; add `--yes` only after reviewing the listed file operations.
+1. Preview with `--preset solo` (the `lite` profile); add `--yes` only after reviewing the listed file operations.
    To replace existing files, first preview with `--force --dry-run`, then apply with
    `--force --yes`.
 2. Run `bash .github/scripts/local-proof.sh`. Expect failures; they are your backlog.
@@ -46,7 +49,8 @@ commit, then run `local-proof.sh`.
 4. For a gate you cannot satisfy yet, switch it off **on purpose**: `STACK_SKIP_GATES=audit` in
    `.github/engineering-rules.env`, with a dated comment and a task to remove it. A gate you switched off
    leaves the required list; one that silently does nothing does not.
-5. Move to `standard` when `lite` is green, then `strict` when you want it.
+5. Move to `--preset startup` (`standard`) when `lite` is green, then `--preset enterprise`
+   (`strict`) when your team is ready for stricter required gates.
 
 Old history that contains a secret: rotate the secret. Rewriting shared history is a separate decision;
 the secret scan can be pointed at new commits only by your team's process, never by an ignore file.

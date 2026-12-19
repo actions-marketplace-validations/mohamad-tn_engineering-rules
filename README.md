@@ -242,7 +242,11 @@ git add -A && git commit -m "chore: adopt engineering rules"
 bash .github/scripts/local-proof.sh   # runs configured gates; disclose any NOT RUN or SKIPPED result
 ```
 
-Options: `--profile lite|standard|strict|auto`, `--stack auto|none|node,go,...`,
+Choose an audience preset with `--preset solo|startup|enterprise` (aliases for `lite|standard|strict`)
+or select a profile directly with `--profile lite|standard|strict|auto`. Use one selector, not both;
+the default stays `standard`. Presets are starting points, not compliance certifications.
+
+Options: `--profile lite|standard|strict|auto`, `--preset solo|startup|enterprise`, `--stack auto|none|node,go,...`,
 `--layout single|member`, `--agents all|none|claude,cursor,...`, `--stack-configs`, `--dry-run`,
 `--yes`, and `--force`. The default is a no-write preview that lists files it would create and keeps
 existing files. `auto` chooses `lite` if no supported stack is detected and `standard` otherwise;

@@ -86,7 +86,8 @@ escape Markdown and cap their length; do not reproduce secrets or raw control ch
 ## Adoption in one paragraph
 
 From the root of the target repo, run `bash <skill>/scripts/install.sh --target . --profile auto`
-to preview the detected stack, conservative profile selection, and exact file operations. Review the plan and rerun with `--yes` to write files, fill the placeholders
+(or choose an audience preset with `--preset solo|startup|enterprise`, which maps to `lite|standard|strict`)
+to preview the detected stack, profile selection, and exact file operations. Review the plan and rerun with `--yes` to write files, fill the placeholders
 (owners, size limits, docs map, CI provider, tool pins), run `bash .github/scripts/doctor.sh` then
 `bash .github/scripts/local-proof.sh`, and open the first pull request with the proof pasted in.
 `bash .github/scripts/doctor.sh`, then `bash .github/scripts/local-proof.sh`; open the first

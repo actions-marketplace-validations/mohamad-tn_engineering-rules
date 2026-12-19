@@ -255,7 +255,9 @@ bash .github/scripts/local-proof.sh   # runs configured gates; disclose any NOT 
 
 </div>
 
-الخيارات: `--profile lite|standard|strict|auto` و`--stack auto|none|node,go,...` و`--layout single|member` و`--agents all|none|claude,cursor,...` و`--stack-configs` و`--dry-run` و`--yes` و`--force`. يعرض الوضع الافتراضي معاينة بلا كتابة للملفات التي ستُنشأ، مع إبقاء الملفات الموجودة. يختار `auto` النمط `lite` إذا لم تُكتشف تقنية مدعومة، و`standard` خلاف ذلك؛ ويبقى `strict` اختيارًا متعمدًا. لاستبدال ملفات موجودة، اعرض أولًا المعاينة الدقيقة بالأمر `--force --dry-run`، ثم طبّقها باستخدام `--force --yes`.
+اختر إعدادًا مناسبًا لحجم الفريق عبر `--preset solo|startup|enterprise` (أسماء مختصرة للأنماط `lite|standard|strict`) أو حدّد النمط مباشرة عبر `--profile lite|standard|strict|auto`. استخدم أحد الخيارين دون الجمع بينهما، ويظل الافتراضي `standard`. هذه نقاط بداية وليست شهادات امتثال.
+
+الخيارات: `--profile lite|standard|strict|auto` و`--preset solo|startup|enterprise` و`--stack auto|none|node,go,...` و`--layout single|member` و`--agents all|none|claude,cursor,...` و`--stack-configs` و`--dry-run` و`--yes` و`--force`. يعرض الوضع الافتراضي معاينة بلا كتابة للملفات التي ستُنشأ، مع إبقاء الملفات الموجودة. يختار `auto` النمط `lite` إذا لم تُكتشف تقنية مدعومة، و`standard` خلاف ذلك؛ ويبقى `strict` اختيارًا متعمدًا. لاستبدال ملفات موجودة، اعرض أولًا المعاينة الدقيقة بالأمر `--force --dry-run`، ثم طبّقها باستخدام `--force --yes`.
 
 تتطلب بوابة الوثائق Node.js 22 أو أحدث، وتتطلب بوابة إعداد Renovate وجود Node.js 24.22.3 أو أحدث، مع npm. في أول تشغيل تُثبَّت الإصدارات الدقيقة المحددة في `.github/tool-pins.env` في كاش المستخدم (وليس داخل مستودعك)؛ وتُعاد الاستفادة من الكاش لاحقًا.
 

@@ -81,6 +81,6 @@ metadata:
 
 ## التبنّي في فقرة واحدة
 
-من جذر المستودع الهدف شغّل `bash <المهارة>/scripts/install.sh --target . --profile auto` للمعاينة. راجع النمط المختار وعمليات الملفات ثم أعد التشغيل مع `--yes`؛ واملأ الأماكن المحجوزة (المالكون، حدود الحجم، خريطة الوثائق، مزوّد الـ CI، تثبيت الأدوات)؛ وشغّل `bash .github/scripts/doctor.sh` ثم `bash .github/scripts/local-proof.sh`؛ وافتح أول طلب دمج مع لصق الإثبات.
+من جذر المستودع الهدف شغّل `bash <المهارة>/scripts/install.sh --target . --profile auto` (أو اختر إعدادًا جاهزًا عبر `--preset solo|startup|enterprise` الذي يطابق `lite|standard|strict`) للمعاينة. راجع النمط المختار وعمليات الملفات ثم أعد التشغيل مع `--yes`؛ واملأ الأماكن المحجوزة (المالكون، حدود الحجم، خريطة الوثائق، مزوّد الـ CI، تثبيت الأدوات)؛ وشغّل `bash .github/scripts/doctor.sh` ثم `bash .github/scripts/local-proof.sh`؛ وافتح أول طلب دمج مع لصق الإثبات.
 
 </div>
