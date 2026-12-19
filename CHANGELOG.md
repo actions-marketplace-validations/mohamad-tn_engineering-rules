@@ -30,6 +30,7 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
+- `install.sh --profile auto` detects supported stacks and conservatively selects `lite` or `standard` (never `strict`), previewing the selected profile and planned file operations before writing until `--yes` is passed.
 - A SHA-pinned reusable composite GitHub Action, ready workflow template, secure environment-mapped inputs, and bilingual adoption guide.
 - CI parity checks now compare the English and Arabic skill file lists, declared rule IDs and skill versions.
 - Documented Code Atlas only as an optional, full-SHA-pinned companion; it is not a dependency.

@@ -32,6 +32,7 @@ T = {
   h1="Practical engineering guardrails for AI-assisted and human-written code.",
   lead="Add a compact AGENTS.md and reusable checks to an existing Git repository. Run them locally or wire the same scripts into CI; results depend on the selected profile, stack, repository configuration and installed tools.",
   cta="View the source on GitHub", cta2="Read the adoption guide", install_label="Quick start for an existing Git repository",
+  preview_note="Preview the automatic stack/profile choice and planned files (writes nothing):", apply_note="After reviewing the plan, apply it:",
   problem_h="The problem", problem_p="Writing code has never been faster. Reviewing it has not. These failures slip through:",
   problems=[("Committed secrets", "A .env file or key in git history turns rotation into an incident."),
             ("Configuration in code", "Currency, time zones and hosts typed into code need a release for every new market."),
@@ -39,7 +40,7 @@ T = {
             ("Docs that lie", "Code changes, documentation and changelog do not."),
             ("Unreproducible builds", "No lockfile, beta dependencies, builds that differ between machines."),
             ("Green that means nothing", "Skipped tests and gates that quietly did not run.")],
-  how_h="How it works", how=[("Install", "Preview the file operations; review them and rerun with --yes to write.", "bash engineering-rules/skills/engineering-rules/scripts/install.sh --target ./my-project"),
+  how_h="How it works", how=[("Install", "Detects your stack, previews a conservative profile choice and file operations; rerun with --yes to write.", "bash engineering-rules/skills/engineering-rules/scripts/install.sh --target ./my-project --profile auto"),
             ("Work in small tasks", "About one pull request per task, around 400 changed lines.", None),
             ("Prove it", "Runs configured checks and prints a proof block; missing or skipped checks are reported, not counted as passes.", "bash .github/scripts/local-proof.sh"),
             ("A human merges", "Assistants never merge. A gate that did not run is never a pass.", None)],
@@ -99,6 +100,7 @@ bash .github/scripts/local-proof.sh""",
   h1="حواجز هندسية عملية للكود المدعوم بالذكاء الاصطناعي والكود البشري.",
   lead="أضف ملف AGENTS.md مختصرًا وفحوصًا قابلة لإعادة الاستخدام إلى مستودع Git قائم. شغّلها محليًا أو اربط السكربتات نفسها بـ CI؛ وتعتمد النتائج على النمط والتقنية وإعدادات المستودع والأدوات المثبّتة.",
   cta="استعرض المصدر على GitHub", cta2="اقرأ دليل التبنّي", install_label="بدء سريع لمستودع Git قائم",
+  preview_note="اعرض معاينة لاختيار التقنية والنمط والملفات دون كتابة:", apply_note="بعد مراجعة الخطة، طبّقها:",
   problem_h="المشكلة", problem_p="كتابة الكود لم تكن يومًا أسرع، لكن مراجعته لم تتسارع. وهذه الأخطاء تمر:",
   problems=[("أسرار مرفوعة", "ملف .env أو مفتاح في تاريخ Git يحوّل تغيير المفتاح إلى حادثة."),
             ("إعدادات داخل الكود", "العملة والمناطق الزمنية والمضيفات المكتوبة في الكود تحتاج إصدارًا لكل سوق جديد."),
@@ -106,7 +108,7 @@ bash .github/scripts/local-proof.sh""",
             ("وثائق كاذبة", "يتغير الكود ولا تتغير الوثائق ولا سجل التغييرات."),
             ("بناء لا يمكن إعادة إنتاجه", "لا ملف قفل، واعتمادات تجريبية، وبنيات تختلف بين الأجهزة."),
             ("أخضر بلا معنى", "اختبارات متخطاة وبوابات لم تعمل بصمت.")],
-  how_h="كيف يعمل", how=[("ثبّت", "اعرض عمليات الملفات، وراجعها، ثم أعد التشغيل مع --yes للكتابة.", "bash engineering-rules/skills/engineering-rules-ar/scripts/install.sh --target ./my-project"),
+  how_h="كيف يعمل", how=[("ثبّت", "يكتشف التقنية ويعرض معاينة لاختيار نمط محافظ وعمليات الملفات؛ أعد التشغيل مع --yes للكتابة.", "bash engineering-rules/skills/engineering-rules-ar/scripts/install.sh --target ./my-project --profile auto"),
             ("اعمل بمهام صغيرة", "طلب دمج واحد تقريبًا لكل مهمة، بحدود 400 سطر معدّل.", None),
             ("أثبت", "يشغّل الفحوص المهيأة ويطبع كتلة نتائج؛ ويعرض الفحوص التي لم تعمل بدل احتسابها نجاحًا.", "bash .github/scripts/local-proof.sh"),
             ("الإنسان يدمج", "المساعدون لا يدمجون أبدًا. والبوابة التي لم تعمل ليست نجاحًا.", None)],
@@ -227,7 +229,8 @@ def page(lang):
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in t["faq"])
     resources = "".join(f'<li><a href="{REPO}/blob/main/{e(path)}">{e(label)}</a></li>' for label, path in t["resources"])
     asset = "../assets/" if lang == "ar" else "assets/"
-    install = "bash engineering-rules/skills/engineering-rules" + ("-ar" if lang == "ar" else "") + "/scripts/install.sh --target ./my-project"
+    install_base = "bash engineering-rules/skills/engineering-rules" + ("-ar" if lang == "ar" else "") + "/scripts/install.sh --target ./my-project --profile auto"
+    install = install_base
     doc = f"""<!doctype html>
 <html lang="{t['lang']}" dir="{t['dir']}">
 <head>
@@ -266,9 +269,10 @@ def page(lang):
 <pre><code>git clone {REPO}.git engineering-rules
 git -C engineering-rules checkout b57a77e19452e2c55b727676c7d23ccf6d8df761
 # Run from a parent directory with an existing Git checkout named my-project.
+{e(t['preview_note'])}
 {e(install)}
-# Review the listed file operations, then apply them explicitly.
-{e(install + ' --yes')}
+{e(t['apply_note'])}
+{e(install_base + ' --yes')}
 cd my-project
 bash .github/scripts/doctor.sh
 # After committing the adoption and fetching the base branch:

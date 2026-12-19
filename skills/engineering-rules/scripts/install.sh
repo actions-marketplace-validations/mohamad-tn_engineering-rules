@@ -5,7 +5,9 @@
 #
 #   bash install.sh --target <repo dir> [options]
 #
-#   --profile lite|standard|strict   how strict the gates are      (default: standard)
+#   --profile lite|standard|strict|auto  how strict the gates are (default: standard)
+#                                    auto: lite without a supported stack, standard otherwise
+#                                    strict is never inferred; previews by default until --yes
 #   --stack auto|none|<a,b,c>        stacks to set up CI for       (default: auto)
 #                                    node nextjs react-native dotnet php flutter
 #                                    python java go rust ruby
@@ -37,7 +39,7 @@ fi
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 skill="$(cd "${here}/.." && pwd)"
 target="" profile="standard" stack="auto" layout="single" agents="all" update=0
-org="" project="" owner="" force=0 dry=0 yes=0 stack_configs=0
+org="" project="" owner="" force=0 dry=0 yes=0 stack_configs=0 profile_reason=""
 
 while (($#)); do
   case "$1" in
@@ -61,7 +63,12 @@ done
 
 [[ -n "$target" ]] || { echo "--target is required (see --help)" >&2; exit 2; }
 [[ -d "$target" ]] || { echo "not a directory: ${target}" >&2; exit 2; }
-[[ -f "${skill}/scripts/profiles/${profile}.env" ]] || { echo "unknown profile: ${profile} (lite, standard, strict)" >&2; exit 2; }
+case "$profile" in lite|standard|strict|auto) ;; *) echo "unknown profile: ${profile} (lite, standard, strict, auto)" >&2; exit 2 ;; esac
+if [[ "$profile" != "auto" && ! -f "${skill}/scripts/profiles/${profile}.env" ]]; then
+  echo "profile file is missing: ${profile}" >&2
+  exit 2
+fi
+[[ "$update" != "1" || "$profile" != "auto" ]] || { echo "--profile auto is only available for a fresh install, not --update" >&2; exit 2; }
 [[ "$layout" == "single" || "$layout" == "member" ]] || { echo "--layout must be single or member" >&2; exit 2; }
 if ((force && !yes && !dry)); then echo "--force writes require --yes; preview replacements with --force --dry-run." >&2; exit 2; fi
 preview=0
@@ -296,7 +303,16 @@ put_dir() {
 # --- stacks --------------------------------------------------------------------------
 engines=()
 if [[ "$stack" == "auto" ]]; then
-  detected="$(bash "${skill}/scripts/stack-gates.sh" --root "$target" --list 2>/dev/null || true)"
+  if [[ "$profile" == "auto" ]]; then
+    if detected="$(bash "${skill}/scripts/stack-gates.sh" --root "$target" --list 2>&1)"; then detection_rc=0; else detection_rc=$?; fi
+    case "$detection_rc" in
+      0) ;;
+      3) detected="" ;; # no supported stack is a valid lite-profile signal
+      *) echo "automatic profile selection failed: stack detection exited ${detection_rc}" >&2; printf '%s\n' "$detected" >&2; exit 1 ;;
+    esac
+  else
+    detected="$(bash "${skill}/scripts/stack-gates.sh" --root "$target" --list 2>/dev/null || true)"
+  fi
   # map detected engines to templates; framework hints decide next / react native
   while read -r eng dir; do
     [[ -n "${eng:-}" ]] || continue
@@ -316,10 +332,20 @@ fi
 # unique
 _uniq=()
 while IFS= read -r _e; do _uniq+=("$_e"); done < <(printf '%s\n' "${engines[@]:-}" | grep -v '^$' | sort -u)
-engines=("${_uniq[@]:-}")
+if ((${#_uniq[@]})); then engines=("${_uniq[@]}"); else engines=(); fi
 for e in "${engines[@]:-}"; do
   [[ -z "$e" || -d "${skill}/templates/stacks/${e}" ]] || { echo "unknown stack: ${e}" >&2; exit 2; }
 done
+if [[ "$profile" == "auto" ]]; then
+  if ((${#engines[@]} == 0)); then
+    profile="lite"
+    profile_reason="lite: no supported stack detected or selected"
+  else
+    profile="standard"
+    profile_reason="standard: detected or selected stack(s): ${engines[*]}"
+  fi
+  echo "smart profile selected: ${profile_reason}"
+fi
 
 # --- scripts ---------------------------------------------------------------------------
 for f in ensure-tool ensure-npm-tool install-release-tool gitleaks-scan renovate-config-check local-proof stack-gates doctor load-env; do
@@ -436,6 +462,7 @@ planned_actions+=("write ${manifest_rel}")
 # --- report -----------------------------------------------------------------------------------
 echo "engineering-rules installed into ${target}"
 echo "  profile: ${profile}   layout: ${layout}   stacks: ${engines[*]:-none}"
+[[ -n "$profile_reason" ]] && echo "  smart profile: ${profile_reason}"
 echo "  created: ${#created[@]} files   kept (already existed): ${#skipped[@]}"
 echo "  planned file operations:"
 printf '    %s\n' "${planned_actions[@]}"

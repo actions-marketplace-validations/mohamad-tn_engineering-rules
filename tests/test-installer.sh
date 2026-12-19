@@ -72,6 +72,60 @@ dry="$(new_repo '')"
 bash "$INSTALL" --target "$dry" --dry-run >/dev/null 2>&1
 [[ ! -e "$dry/AGENTS.md" && ! -d "$dry/.github" ]] && ok "--dry-run changes nothing" || bad "dry run wrote files"
 
+# Smart init: preview stack-based selection without writes by default, then apply it on explicit --yes.
+smart_empty="$(new_repo '')"
+out="$(bash "$INSTALL" --target "$smart_empty" --profile auto 2>&1)"; rc=$?
+if [[ "$rc" == 0 ]] && grep -q "smart profile selected: lite: no supported stack detected or selected" <<<"$out" \
+  && grep -q "Preview only: no files were changed" <<<"$out" \
+  && grep -q "create .github/engineering-rules.env" <<<"$out" \
+  && [[ ! -e "$smart_empty/AGENTS.md" && ! -e "$smart_empty/.github" ]]; then
+  ok "smart init previews lite for a repository with no supported stack and writes nothing without --yes"
+else
+  bad "smart init no-stack preview (rc=$rc)"; printf '%s\n' "$out" >&2
+fi
+smart_empty_apply="$(new_repo '')"
+out="$(bash "$INSTALL" --target "$smart_empty_apply" --profile auto --yes 2>&1)"; rc=$?
+if [[ "$rc" == 0 ]] && grep -q '^STACK_REQUIRE=deps,test$' "$smart_empty_apply/.github/engineering-rules.env" \
+  && grep -q 'profile: lite' <<<"$out"; then
+  ok "smart init applies the lite profile when no supported stack is detected"
+else
+  bad "smart init lite apply (rc=$rc)"; printf '%s\n' "$out" >&2
+fi
+smart_go="$(new_repo go/good)"
+out="$(bash "$INSTALL" --target "$smart_go" --profile auto --dry-run 2>&1)"; rc=$?
+if [[ "$rc" == 0 ]] && grep -q "smart profile selected: standard: detected or selected stack(s): go" <<<"$out" \
+  && grep -q "create .github/workflows/stack-go.yml" <<<"$out" \
+  && [[ ! -e "$smart_go/AGENTS.md" && ! -e "$smart_go/.github" ]]; then
+  ok "smart init previews standard and Go workflow for a detected Go stack"
+else
+  bad "smart init Go preview (rc=$rc)"; printf '%s\n' "$out" >&2
+fi
+smart_apply="$(new_repo go/good)"
+out="$(bash "$INSTALL" --target "$smart_apply" --profile auto --yes 2>&1)"; rc=$?
+if [[ "$rc" == 0 ]] && grep -q '^STACK_REQUIRE=deps,test,build$' "$smart_apply/.github/engineering-rules.env" \
+  && grep -q 'profile: standard' <<<"$out"; then
+  ok "smart init applies the standard profile for a detected stack"
+else
+  bad "smart init apply (rc=$rc)"; printf '%s\n' "$out" >&2
+fi
+failing_skill="$(mktemp -d)"; failing_target="$(new_repo '')"
+mkdir -p "$failing_skill/scripts"
+cp "$INSTALL" "$failing_skill/scripts/install.sh"
+cat >"$failing_skill/scripts/stack-gates.sh" <<'EOF'
+#!/usr/bin/env bash
+echo "injected stack detector failure" >&2
+exit 23
+EOF
+out="$(bash "$failing_skill/scripts/install.sh" --target "$failing_target" --profile auto --yes 2>&1)"; rc=$?
+if [[ "$rc" == 1 ]] && grep -q "automatic profile selection failed: stack detection exited 23" <<<"$out" \
+  && grep -q "injected stack detector failure" <<<"$out" \
+  && [[ ! -e "$failing_target/AGENTS.md" && ! -e "$failing_target/.github" ]]; then
+  ok "smart init fails closed when stack detection errors and writes nothing"
+else
+  bad "smart init swallowed a stack-detection error (rc=$rc)"; printf '%s\n' "$out" >&2
+fi
+rm -rf "$failing_skill" "$failing_target" "$smart_empty" "$smart_empty_apply" "$smart_go" "$smart_apply"
+
 # options
 multi="$(new_repo '')"
 bash "$INSTALL" --target "$multi" --layout member --stack none --agents claude,cursor --profile strict --yes >/dev/null 2>&1

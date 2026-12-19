@@ -29,7 +29,7 @@ bash skills/engineering-rules-ar/scripts/install.sh --target ./my-project --yes
 
 </div>
 
-من دون `--yes` يعرض المثبّت معاينة بلا كتابة. تسرد المعاينة الافتراضية الملفات التي ستُنشأ وتُبقي الموجودة؛ ولعرض الاستبدالات استخدم `--force --dry-run`. راجع العمليات ثم أعد الأمر مع `--yes`، أو مع `--force --yes` عند الاستبدال. لا يستخدم المثبّت `sudo`.
+من دون `--yes` يعرض المثبّت معاينة بلا كتابة. أضف `--profile auto` لمعاينة اختيار نمط محافظ (`lite` دون تقنية مدعومة أو `standard` مع تقنية مدعومة؛ ولا يُستنتج `strict` أبدًا). تسرد المعاينة الافتراضية الملفات التي ستُنشأ وتُبقي الموجودة؛ ولعرض الاستبدالات استخدم `--force --dry-run`. راجع العمليات ثم أعد الأمر مع `--yes`، أو مع `--force --yes` عند الاستبدال. لا يستخدم المثبّت `sudo`.
 
 يكتشف التقنيات المدعومة (`Node.js` و`Next.js` و`React` و`React Native` و`Vue` و`Angular` و`.NET` و`Laravel` و`Flutter` و`Python` و`Java` و`Go` و`Rust` و`Ruby` و`Swift` و`C/C++` و`Terraform` و`Docker`) ويضيف مجموعة أولية من الفحوص دون الكتابة فوق الملفات الموجودة افتراضيًا. الفحوص الأساسية مستقلة عن التقنية؛ أما بوابات كل تقنية فتختلف حسب المحرك وإعدادات المشروع. ولا يُعرض غياب محرك تقنية مدعوم على أنه نجاح.
 
@@ -243,10 +243,10 @@ git clone https://github.com/mohamad-tn/engineering-rules.git
 git -C engineering-rules checkout b57a77e19452e2c55b727676c7d23ccf6d8df761
 # Run this from a parent directory where ./my-project is an existing Git checkout.
 bash engineering-rules/skills/engineering-rules-ar/scripts/install.sh --target ./my-project \
-     --profile standard --org my-org --project my-project --owner my-handle
-# Review the listed file operations, then apply them explicitly.
+     --profile auto --org my-org --project my-project --owner my-handle
+# Review the selected profile and listed file operations, then apply them explicitly.
 bash engineering-rules/skills/engineering-rules-ar/scripts/install.sh --target ./my-project \
-     --profile standard --org my-org --project my-project --owner my-handle --yes
+     --profile auto --org my-org --project my-project --owner my-handle --yes
 cd my-project
 bash .github/scripts/doctor.sh        # checks the setup, tells you what is left
 git add -A && git commit -m "chore: adopt engineering rules"
@@ -255,7 +255,7 @@ bash .github/scripts/local-proof.sh   # runs configured gates; disclose any NOT 
 
 </div>
 
-الخيارات: `--profile lite|standard|strict` و`--stack auto|none|node,go,...` و`--layout single|member` و`--agents all|none|claude,cursor,...` و`--stack-configs` و`--dry-run` و`--yes` و`--force`. يعرض الوضع الافتراضي معاينة بلا كتابة للملفات التي ستُنشأ، مع إبقاء الملفات الموجودة. لاستبدال ملفات موجودة، اعرض أولًا المعاينة الدقيقة بالأمر `--force --dry-run`، ثم طبّقها باستخدام `--force --yes`.
+الخيارات: `--profile lite|standard|strict|auto` و`--stack auto|none|node,go,...` و`--layout single|member` و`--agents all|none|claude,cursor,...` و`--stack-configs` و`--dry-run` و`--yes` و`--force`. يعرض الوضع الافتراضي معاينة بلا كتابة للملفات التي ستُنشأ، مع إبقاء الملفات الموجودة. يختار `auto` النمط `lite` إذا لم تُكتشف تقنية مدعومة، و`standard` خلاف ذلك؛ ويبقى `strict` اختيارًا متعمدًا. لاستبدال ملفات موجودة، اعرض أولًا المعاينة الدقيقة بالأمر `--force --dry-run`، ثم طبّقها باستخدام `--force --yes`.
 
 تتطلب بوابة الوثائق Node.js 22 أو أحدث، وتتطلب بوابة إعداد Renovate وجود Node.js 24.22.3 أو أحدث، مع npm. في أول تشغيل تُثبَّت الإصدارات الدقيقة المحددة في `.github/tool-pins.env` في كاش المستخدم (وليس داخل مستودعك)؛ وتُعاد الاستفادة من الكاش لاحقًا.
 
@@ -321,7 +321,7 @@ printf '%s  %s\n' 'f0f02196d7153c2a1a9085250340d119c45981d297996efba1b24ed2bae19
 
 **بوابات التقنية** (لكل تقنية): `deps` · `format` · `lint` · `types` · `test` · `build` · `audit` · وإضافية مثل `bundle-scan` و`secrets-files` و`migrations` و`mod-tidy`.
 
-**الأنماط (Profiles)**: اختر `lite` أو `standard` أو `strict` وفق البوابات المطلوبة وحجم المراجعة؛ انظر [اختيار نمط](#اختر-نمطًا).
+**الأنماط (Profiles)**: اختر `lite` أو `standard` أو `strict` وفق البوابات المطلوبة وحجم المراجعة (أو `auto` لمعاينة اختيار `lite` دون تقنية مدعومة أو `standard` معها؛ ولا يستنتج `strict` أبدًا)؛ انظر [اختيار نمط](#اختر-نمطًا).
 
 **وأيضًا**: قالب ملف القواعد، وقالب طلب الدمج، وCODEOWNERS، وخطاف pre-commit، وإعداد Renovate مشترك، وقوالب سجلات القرارات (ADR) والأدلة التشغيلية، وقائمة بوابة المرحلة، وخطة استمرارية التسليم (ماذا تفعل عند تعطل الـ CI)، وملفات ربط لمساعدي الذكاء الاصطناعي، و[ملحق مجال](skills/engineering-rules-ar/references/domain-optional.md) اختياري لمنتجات الموقع الجغرافي والعمل في أكثر من دولة والأسواق.
 

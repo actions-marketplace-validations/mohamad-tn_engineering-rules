@@ -28,8 +28,9 @@ bash skills/engineering-rules/scripts/install.sh --target ./my-project
 bash skills/engineering-rules/scripts/install.sh --target ./my-project --yes
 ```
 
-Without `--yes`, the installer prints a file-by-file preview and changes nothing. Review it, then
-repeat the command with `--yes` to write files. It never uses `sudo`.
+Without `--yes`, the installer prints a file-by-file preview and changes nothing. Add `--profile auto`
+to preview a conservative profile choice (`lite` without a supported stack, `standard` with one; `strict`
+is never inferred). Review the preview, then repeat the command with `--yes` to write files. It never uses `sudo`.
 
 It detects supported stacks (Node.js, Next.js, React, React Native, Vue, Angular, .NET, Laravel,
 Flutter, Python, Java, Go, Rust, Ruby, Swift, C/C++, Terraform and Docker) and installs a starter
@@ -227,21 +228,22 @@ git clone https://github.com/mohamad-tn/engineering-rules.git
 git -C engineering-rules checkout b57a77e19452e2c55b727676c7d23ccf6d8df761
 # Run this from a parent directory where ./my-project is an existing Git checkout.
 bash engineering-rules/skills/engineering-rules/scripts/install.sh --target ./my-project \
-     --profile standard --org my-org --project my-project --owner my-handle
-# Review the listed file operations, then apply them explicitly.
+     --profile auto --org my-org --project my-project --owner my-handle
+# Review the selected profile and listed file operations, then apply them explicitly.
 bash engineering-rules/skills/engineering-rules/scripts/install.sh --target ./my-project \
-     --profile standard --org my-org --project my-project --owner my-handle --yes
+     --profile auto --org my-org --project my-project --owner my-handle --yes
 cd my-project
 bash .github/scripts/doctor.sh        # checks the setup, tells you what is left
 git add -A && git commit -m "chore: adopt engineering rules"
 bash .github/scripts/local-proof.sh   # runs configured gates; disclose any NOT RUN or SKIPPED result
 ```
 
-Options: `--profile lite|standard|strict`, `--stack auto|none|node,go,...`,
+Options: `--profile lite|standard|strict|auto`, `--stack auto|none|node,go,...`,
 `--layout single|member`, `--agents all|none|claude,cursor,...`, `--stack-configs`, `--dry-run`,
 `--yes`, and `--force`. The default is a no-write preview that lists files it would create and keeps
-existing files. To replace existing files, first preview with `--force --dry-run`, then apply with both
-`--force --yes`.
+existing files. `auto` chooses `lite` if no supported stack is detected and `standard` otherwise;
+`strict` remains a deliberate choice. To replace existing files, first preview with `--force --dry-run`,
+then apply with both `--force --yes`.
 
 Running the documentation gate requires Node.js 22 or newer and the Renovate configuration gate Node.js 24.22.3 or newer, plus npm.
 The first run installs the exact versions pinned in `.github/tool-pins.env` into a user cache (never into your repository); later runs reuse that cache.
@@ -313,7 +315,7 @@ feature-flag expiry · PR size.
 **Stack gates** (per stack): `deps` · `format` · `lint` · `types` · `test` · `build` · `audit` · extras
 such as `bundle-scan`, `secrets-files`, `migrations`, `mod-tidy`.
 
-**Profiles**: choose `lite`, `standard`, or `strict` for the desired required gates and review burden; see [Choose a profile](#choose-a-profile).
+**Profiles**: choose `lite`, `standard`, or `strict` for the desired required gates and review burden (or `auto` to preview and choose `lite` without a supported stack or `standard` with one; `strict` is never inferred); see [Choose a profile](#choose-a-profile).
 
 **Also**: a rules file starter, PR template, CODEOWNERS, pre-commit hook, Renovate preset, ADR and
 runbook templates, a phase-gate checklist, a delivery-continuity plan (what to do when CI is down),

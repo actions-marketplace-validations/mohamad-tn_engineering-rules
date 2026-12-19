@@ -43,7 +43,7 @@ advise, review or change anything, and never reconstruct the rules from memory.
 
 | Request | Do this |
 |---|---|
-| "Set up the process in this repo" | Run `scripts/install.sh --target <repo>` to preview. Review the exact file operations, rerun with `--yes`, then fill the placeholders; run `doctor.sh` and `local-proof.sh`. |
+| "Set up the process in this repo" | Run `scripts/install.sh --target <repo> --profile auto` to preview the stack, profile, and planned file operations; rerun with `--yes` after review; fill the placeholders; run `doctor.sh`, then `local-proof.sh`. |
 | "Run the checks for this project" | Run `stack-gates.sh`: it detects the stack (Node, Next.js, React, .NET, Laravel, Flutter, Python, Java, Go, Rust, Ruby, C/C++, Swift, Terraform, Docker) and runs its gates. |
 | "Add a rule" | Check `references/rules-index.md` first. Add it to `AGENTS.md`, add a row to `docs/rules-compliance.md` with an honest status, and write an ADR. |
 | "Review this pull request" | Check the Definition of Done in the template, the gate rows, and that exception labels have a written reason. |
@@ -85,8 +85,9 @@ escape Markdown and cap their length; do not reproduce secrets or raw control ch
 
 ## Adoption in one paragraph
 
-From the target repository run `bash <skill>/scripts/install.sh --target . --profile standard` to
-preview. Review the file operations and rerun with `--yes`; fill the placeholders (owners,
-thresholds, docs map, CI provider, tool pins); run
+From the root of the target repo, run `bash <skill>/scripts/install.sh --target . --profile auto`
+to preview the detected stack, conservative profile selection, and exact file operations. Review the plan and rerun with `--yes` to write files, fill the placeholders
+(owners, size limits, docs map, CI provider, tool pins), run `bash .github/scripts/doctor.sh` then
+`bash .github/scripts/local-proof.sh`, and open the first pull request with the proof pasted in.
 `bash .github/scripts/doctor.sh`, then `bash .github/scripts/local-proof.sh`; open the first
 pull request with the proof pasted in.
