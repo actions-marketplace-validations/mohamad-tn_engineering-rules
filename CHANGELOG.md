@@ -6,10 +6,19 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Release plan
+
+- The `v1.2.0` tag points to `10526a2`, but no GitHub Release was published. Keep the tag unchanged. The next planned release is `v1.2.1`; carry forward the changes recorded under `[1.2.0]`.
+
 ### Changed
 
 - Release verification now waits only for the required same-commit CI gates; optional experimental jobs can fail, remain in progress, or be cancelled without blocking release evidence. Required stack-gate SKIP detection remains enforced.
 - Documentation-only changes continue to run every required gate but skip optional experimental platform/toolchain jobs. CI reuses pinned npm and Python dependency caches; superseded PR runs continue to be cancelled.
+- Updated pinned GitHub Actions for Node, Flutter, Ruby, Go, and .NET CI (#1–#3, #12, #20, #36, #37), and synchronized markdownlint tooling to 0.24.2 (#16).
+
+### Fixed
+
+- CI installed hadolint and OpenTofu but never put them on `PATH`, so the Docker and Terraform fixtures were always skipped and the release evidence check refused every tag; they now run (#19).
 
 ## [1.2.0] - 2026-12-07
 
@@ -31,7 +40,6 @@ All notable changes to this project are recorded here. The format follows
 
 ### Fixed
 
-- CI installed hadolint and OpenTofu but never put them on `PATH`, so the Docker and Terraform fixtures were always skipped and the release evidence check refused every tag; they now run.
 - Hardened local diagnostics and installers against repository-controlled shell execution, symlink writes, and credential exposure.
 - Made local proof report incomplete gates accurately and reject untracked or ignored workflow inputs.
 - Validated Python `-r` / `-c` requirements recursively and required exact version pins; corrected doctor path resolution and platform-specific tool installation.
