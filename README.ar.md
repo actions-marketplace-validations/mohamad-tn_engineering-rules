@@ -302,6 +302,8 @@ printf '%s  %s\n' 'f0f02196d7153c2a1a9085250340d119c45981d297996efba1b24ed2bae19
 | **مسؤول المشروع** | أبقِ `AGENTS.md` و`docs/rules-compliance.md` صادقين: كل قاعدة «مفروضة» أو «مراجَعة» أو «تشغيلية» أو **«مخططة»**. |
 
 الـ CI يشغّل السكربتات نفسها: [`project-gates.yml`](skills/engineering-rules-ar/templates/project-gates.yml) للبوابات الأساسية، وworkflow صغير لكل تقنية في [`templates/stacks/`](skills/engineering-rules-ar/templates/stacks).
+لإجراء مركّب قابل لإعادة الاستخدام وقالب سير عمل جاهز، راجع
+[دليل GitHub Action](docs/ar/github-action.md).
 
 ## اختر نمطًا
 

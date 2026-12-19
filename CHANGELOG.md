@@ -29,6 +29,7 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
+- A SHA-pinned reusable composite GitHub Action, ready workflow template, secure environment-mapped inputs, and bilingual adoption guide.
 - CI parity checks now compare the English and Arabic skill file lists, declared rule IDs and skill versions.
 - Documented Code Atlas only as an optional, full-SHA-pinned companion; it is not a dependency.
 

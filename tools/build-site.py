@@ -90,7 +90,7 @@ bash .github/scripts/local-proof.sh""",
        ("Is there an Arabic edition?", "Yes. A full Arabic edition of the skill, the README and the guides ships in the same repository.")],
   foot="MIT licensed. Created and maintained by Mohamad Tonbary. Plain bash and Node; no hosted service or tracking.",
   resources_h="Explore the documentation",
-  resources=[("Adoption guide", "docs/adoption-guide.md"), ("Project types and profiles", "docs/project-types.md"), ("Supported stacks", "skills/engineering-rules/references/stacks/README.md"), ("CI provider examples", "docs/ci-providers.md"), ("Security policy", "SECURITY.md")],
+  resources=[("Adoption guide", "docs/adoption-guide.md"), ("Project types and profiles", "docs/project-types.md"), ("Supported stacks", "skills/engineering-rules/references/stacks/README.md"), ("CI provider examples", "docs/ci-providers.md"), ("GitHub Action", "docs/github-action.md"), ("Security policy", "SECURITY.md")],
  ),
  "ar": dict(
   lang="ar", dir="rtl", path="/ar/", other="/", other_label="English",
@@ -157,7 +157,7 @@ bash .github/scripts/local-proof.sh""",
        ("هل توجد نسخة عربية؟", "نعم. نسخة عربية كاملة من المهارة وملف README والأدلة في المستودع نفسه.")],
   foot="رخصة MIT. أنشأه ويديره Mohamad Tonbary. سكربتات bash وNode، بلا خدمة مستضافة أو تتبّع.",
   resources_h="استكشف الوثائق",
-  resources=[("دليل التبنّي", "docs/ar/adoption-guide.md"), ("أنواع المشاريع والأنماط", "docs/ar/project-types.md"), ("التقنيات المدعومة", "skills/engineering-rules-ar/references/stacks/README.md"), ("أمثلة مزوّدي CI", "docs/ar/ci-providers.md"), ("سياسة الأمان", "SECURITY.md")],
+  resources=[("دليل التبنّي", "docs/ar/adoption-guide.md"), ("أنواع المشاريع والأنماط", "docs/ar/project-types.md"), ("التقنيات المدعومة", "skills/engineering-rules-ar/references/stacks/README.md"), ("أمثلة مزوّدي CI", "docs/ar/ci-providers.md"), ("إجراء GitHub", "docs/ar/github-action.md"), ("سياسة الأمان", "SECURITY.md")],
  ),
 }
 
