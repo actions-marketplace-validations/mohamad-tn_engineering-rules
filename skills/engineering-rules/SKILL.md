@@ -74,6 +74,7 @@ escape Markdown and cap their length; do not reproduce secrets or raw control ch
 |---|---|
 | The delivery loop, roles, branch protection | `references/workflow.md` |
 | Every rule, scope, check and status | `references/rules-index.md` |
+| Why each rule matters, with good and bad examples | `references/rule-examples.md` |
 | Run the gates locally and paste proof | `references/local-proof.md` |
 | What to do when a gate fails | `references/fixing-failures.md` |
 | Phase gate checklist | `references/phase-gate.md` |
