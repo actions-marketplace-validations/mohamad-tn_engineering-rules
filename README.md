@@ -231,7 +231,7 @@ advisories of its deliberately old Next.js version.
 
 ```bash
 git clone https://github.com/mohamad-tn/engineering-rules.git
-git -C engineering-rules checkout 037690ceef830aeedc31d8d1a4c275e616c4f157
+git -C engineering-rules checkout bc0f8911574b5a1eca6ee43e8766ac2819c318b6
 # Run this from a parent directory where ./my-project is an existing Git checkout.
 bash engineering-rules/skills/engineering-rules/scripts/install.sh --target ./my-project \
      --profile auto --org my-org --project my-project --owner my-handle
@@ -273,7 +273,7 @@ npx skills add mohamad-tn/engineering-rules
 npx skills add mohamad-tn/engineering-rules --skill engineering-rules
 
 # Recommended: exact skills CLI version and full source commit SHA
-npx --yes skills@1.11.0 add mohamad-tn/engineering-rules@037690ceef830aeedc31d8d1a4c275e616c4f157 --skill engineering-rules --yes
+npx --yes skills@1.11.0 add mohamad-tn/engineering-rules@bc0f8911574b5a1eca6ee43e8766ac2819c318b6 --skill engineering-rules --yes
 
 # Optional: Claude Code plugin marketplace (tracks the repository's current marketplace content)
 /plugin marketplace add mohamad-tn/engineering-rules
@@ -283,12 +283,12 @@ npx --yes skills@1.11.0 add mohamad-tn/engineering-rules@037690ceef830aeedc31d8d
 Pass `--skill engineering-rules` for English or `--skill engineering-rules-ar` for Arabic.
 
 The full commit SHA pins the skill source. Do not substitute a branch or moving tag for it.
-Alternatively, download the `v1.3.1` release archive and verify its SHA-256 (matching `SHA256SUMS`
+Alternatively, download the `v1.3.2` release archive and verify its SHA-256 (matching `SHA256SUMS`
 on the release):
 
 ```bash
-curl -fL -o engineering-rules-1.3.1.zip https://github.com/mohamad-tn/engineering-rules/releases/download/v1.3.1/engineering-rules-1.3.1.zip
-printf '%s  %s\n' '9ba32bd267ce8877bfc550cf85862ffad633f27d2e40d0b51f65e067736a0bd1' 'engineering-rules-1.3.1.zip' | sha256sum -c -
+curl -fL -o engineering-rules-1.3.2.zip https://github.com/mohamad-tn/engineering-rules/releases/download/v1.3.2/engineering-rules-1.3.2.zip
+printf '%s  %s\n' '0281c201049feb840fffd30275ce82128df0e51d15aa4cc330e5822f7f1a7f78' 'engineering-rules-1.3.2.zip' | sha256sum -c -
 ```
 
 ### Option C: copy what you need
@@ -336,8 +336,8 @@ such as `bundle-scan`, `secrets-files`, `migrations`, `mod-tidy`.
 runbook templates, a phase-gate checklist, a delivery-continuity plan (what to do when CI is down),
 bridge files for AI assistants, and an optional [domain add-on](skills/engineering-rules/references/domain-optional.md)
 for location-based, multi-country and marketplace products. See [why each rule matters, with good
-and bad examples](skills/engineering-rules/references/rule-examples.md). The separately pinned [Code Atlas companion](skills/engineering-rules/references/code-atlas-boundaries.md)
-can check detected architecture-boundary violations through an optional workflow; it is not installed by default.
+and bad examples](skills/engineering-rules/references/rule-examples.md). The optional [Code Atlas companion](skills/engineering-rules/references/code-atlas-boundaries.md)
+can check detected architecture-boundary violations through an optional workflow you author and pin yourself; this skill does not install it or ship a runnable workflow template for it.
 
 ## Works with any idea, not only one kind of product
 
